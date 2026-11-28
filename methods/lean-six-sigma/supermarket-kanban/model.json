@@ -1,0 +1,269 @@
+{
+  "schemaVersion": "2027.03.01",
+  "name": "Kanban supermarket",
+  "replications": 10,
+  "seed": 1,
+  "timeUnit": "minutes",
+  "runTime": {
+    "unit": "hours",
+    "value": 24
+  },
+  "entities": [
+    {
+      "id": "order",
+      "name": "Customer Order"
+    },
+    {
+      "id": "item",
+      "name": "Item"
+    },
+    {
+      "id": "card",
+      "name": "Kanban Card"
+    }
+  ],
+  "resources": [],
+  "resourceRequirements": [],
+  "states": [
+    {
+      "id": "state-orders-seen",
+      "name": "orders_seen",
+      "componentType": "model",
+      "dataType": "number",
+      "initialValue": 0
+    },
+    {
+      "id": "state-items-seen",
+      "name": "items_seen",
+      "componentType": "model",
+      "dataType": "number",
+      "initialValue": 0
+    },
+    {
+      "id": "state-net-inventory",
+      "name": "net_inventory",
+      "componentType": "model",
+      "dataType": "number",
+      "initialValue": 0
+    },
+    {
+      "id": "state-filled-from-stock",
+      "name": "filled_from_stock",
+      "componentType": "model",
+      "dataType": "number",
+      "initialValue": 0
+    },
+    {
+      "id": "state-delivered",
+      "name": "delivered",
+      "componentType": "model",
+      "dataType": "number",
+      "initialValue": 0
+    },
+    {
+      "id": "state-pair-no",
+      "name": "pair_no",
+      "componentType": "entity",
+      "dataType": "number",
+      "initialValue": 0
+    }
+  ],
+  "activities": [
+    {
+      "id": "order-desk",
+      "name": "Order Desk",
+      "capacity": 1000,
+      "actions": [
+        {
+          "id": "count-filled",
+          "type": "assign",
+          "modifications": [
+            {
+              "stateId": "state-filled-from-stock",
+              "operation": "add",
+              "value": 1
+            }
+          ],
+          "condition": {
+            "expression": "net_inventory > 0"
+          }
+        },
+        {
+          "id": "order-ticket",
+          "type": "assign",
+          "modifications": [
+            {
+              "stateId": "state-orders-seen",
+              "operation": "add",
+              "value": 1
+            },
+            {
+              "stateId": "state-pair-no",
+              "operation": "assign",
+              "expression": "orders_seen"
+            },
+            {
+              "stateId": "state-net-inventory",
+              "operation": "subtract",
+              "value": 1
+            }
+          ]
+        },
+        {
+          "id": "send-card",
+          "type": "create",
+          "entityTemplateId": "card",
+          "destinationId": "production",
+          "inheritStates": [],
+          "modifications": []
+        }
+      ]
+    },
+    {
+      "id": "production",
+      "name": "Production",
+      "capacity": 1,
+      "actions": [
+        {
+          "id": "make-item",
+          "type": "delay",
+          "duration": {
+            "unit": "minutes",
+            "distribution": "uniform",
+            "min": 3,
+            "max": 5
+          }
+        },
+        {
+          "id": "card-becomes-item",
+          "type": "split",
+          "count": 1,
+          "entityTemplateId": "item",
+          "destinationId": "receiving",
+          "inheritStates": [],
+          "modifications": []
+        }
+      ]
+    },
+    {
+      "id": "receiving",
+      "name": "Receiving",
+      "capacity": 1000,
+      "actions": [
+        {
+          "id": "item-ticket",
+          "type": "assign",
+          "modifications": [
+            {
+              "stateId": "state-items-seen",
+              "operation": "add",
+              "value": 1
+            },
+            {
+              "stateId": "state-pair-no",
+              "operation": "assign",
+              "expression": "items_seen"
+            },
+            {
+              "stateId": "state-net-inventory",
+              "operation": "add",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supermarket",
+      "name": "Supermarket",
+      "capacity": 100000,
+      "actions": [
+        {
+          "id": "pair-order-item",
+          "type": "join",
+          "matchState": "pair_no",
+          "joinCount": 2,
+          "combinedTemplateId": "order",
+          "destinationId": "delivery",
+          "inheritStates": [],
+          "modifications": []
+        }
+      ]
+    },
+    {
+      "id": "delivery",
+      "name": "Delivery",
+      "capacity": 1000,
+      "actions": [
+        {
+          "id": "delivery-delay",
+          "type": "delay",
+          "duration": {
+            "unit": "minutes",
+            "value": 1
+          }
+        },
+        {
+          "id": "count-delivered",
+          "type": "assign",
+          "modifications": [
+            {
+              "stateId": "state-delivered",
+              "operation": "add",
+              "value": 1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "generators": [
+    {
+      "id": "customers",
+      "name": "Customers",
+      "entityId": "order",
+      "interarrivalTime": {
+        "unit": "minutes",
+        "distribution": "exponential",
+        "scale": 5
+      }
+    },
+    {
+      "id": "initial-stock",
+      "name": "Initial Stock",
+      "entityId": "item",
+      "interarrivalTime": {
+        "unit": "minutes",
+        "value": 1
+      },
+      "batchSize": 10,
+      "maxEntities": 10
+    }
+  ],
+  "connectors": [
+    {
+      "id": "edge-customers-desk",
+      "sourceId": "customers",
+      "targetId": "order-desk",
+      "weight": 1
+    },
+    {
+      "id": "edge-desk-supermarket",
+      "sourceId": "order-desk",
+      "targetId": "supermarket",
+      "weight": 1
+    },
+    {
+      "id": "edge-stock-receiving",
+      "sourceId": "initial-stock",
+      "targetId": "receiving",
+      "weight": 1
+    },
+    {
+      "id": "edge-receiving-supermarket",
+      "sourceId": "receiving",
+      "targetId": "supermarket",
+      "weight": 1
+    }
+  ]
+}

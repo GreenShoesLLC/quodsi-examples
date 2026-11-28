@@ -1,0 +1,6 @@
+{
+  "title": "Supermarket with a reorder point",
+  "summary": "Customers pull items from a small store; when stock runs low, a supplier refills it after a lead time. See how the reorder point trades fill rate against stock.",
+  "teaches": ["pull systems", "join", "model states", "expressions"],
+  "order": 10
+}
