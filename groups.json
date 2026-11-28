@@ -18,6 +18,13 @@
         { "id": "supply-chain", "title": "Supply Chain", "summary": "Warehouses, orders and distribution." },
         { "id": "food-service", "title": "Food Service", "summary": "Counters, kitchens and queues." }
       ]
+    },
+    {
+      "id": "methods",
+      "title": "Methods",
+      "groups": [
+        { "id": "lean-six-sigma", "title": "Lean Six Sigma", "summary": "Pull systems, flow and variation: the improvement toolkit, simulated." }
+      ]
     }
   ]
 }

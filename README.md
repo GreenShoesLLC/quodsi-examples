@@ -46,6 +46,13 @@ by hand.
 |---|---|---|---|
 | Healthcare | [Example: Urgent Care System](industries/healthcare/urgent-care/) | probabilistic routing, resource requirements | yes |
 | Food Service | [Coffee shop: shared barista pool](industries/food-service/coffee-shop/) | shared resources, probability routing | no — model.json |
+
+### Methods
+
+| Group | Example | Teaches | Opens in drawio |
+|---|---|---|---|
+| Lean Six Sigma | [Supermarket with a reorder point](methods/lean-six-sigma/supermarket-reorder-point/) | pull systems, join, model states, expressions | yes |
+| Lean Six Sigma | [Kanban supermarket](methods/lean-six-sigma/supermarket-kanban/) | kanban, join, create, model states | yes |
 <!-- examples:end -->
 
 ## Repository layout
