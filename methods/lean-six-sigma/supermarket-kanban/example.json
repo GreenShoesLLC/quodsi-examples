@@ -1,0 +1,6 @@
+{
+  "title": "Kanban supermarket",
+  "summary": "Every item a customer takes sends one card back to production. See how many kanban cards it takes to keep customers served.",
+  "teaches": ["kanban", "join", "create", "model states"],
+  "order": 20
+}
