@@ -48,6 +48,17 @@
           "summary": "Counters, kitchens and queues."
         }
       ]
+    },
+    {
+      "id": "methods",
+      "title": "Methods",
+      "groups": [
+        {
+          "id": "lean-six-sigma",
+          "title": "Lean Six Sigma",
+          "summary": "Pull systems, flow and variation: the improvement toolkit, simulated."
+        }
+      ]
     }
   ],
   "examples": [
@@ -193,6 +204,36 @@
       "section": "industries",
       "group": "healthcare",
       "url": "industries/healthcare/urgent-care/model.drawio"
+    },
+    {
+      "id": "supermarket-reorder-point",
+      "title": "Supermarket with a reorder point",
+      "summary": "Customers pull items from a small store; when stock runs low, a supplier refills it after a lead time. See how the reorder point trades fill rate against stock.",
+      "teaches": [
+        "pull systems",
+        "join",
+        "model states",
+        "expressions"
+      ],
+      "order": 110,
+      "section": "methods",
+      "group": "lean-six-sigma",
+      "url": "methods/lean-six-sigma/supermarket-reorder-point/model.drawio"
+    },
+    {
+      "id": "supermarket-kanban",
+      "title": "Kanban supermarket",
+      "summary": "Every item a customer takes sends one card back to production. See how many kanban cards it takes to keep customers served.",
+      "teaches": [
+        "kanban",
+        "join",
+        "create",
+        "model states"
+      ],
+      "order": 120,
+      "section": "methods",
+      "group": "lean-six-sigma",
+      "url": "methods/lean-six-sigma/supermarket-kanban/model.drawio"
     }
   ]
 }
