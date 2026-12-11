@@ -39,6 +39,7 @@ by hand.
 | Actions | [Seize and release: one nurse stays with each patient](learn/actions/seize-release/) | seize, release, delay with resource, resources, move time | yes |
 | Actions | [Assign: price each order, then route the big ones for approval](learn/actions/assign/) | assign, entity states, model states, expressions | yes |
 | Actions | [Action tour: one station per action](learn/actions/action-tour/) | actions, split, join, branch, loop, script | no — model.json |
+| Actions | [Wait and Fire: orders wait for the truck](learn/actions/wait-fire/) | wait, fire, named events, timers | yes |
 
 ### Industries
 
