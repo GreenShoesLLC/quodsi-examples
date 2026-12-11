@@ -193,6 +193,21 @@
       "url": "learn/actions/assign/model.drawio"
     },
     {
+      "id": "wait-fire",
+      "title": "Wait and Fire: orders wait for the truck",
+      "summary": "Orders wait for a truck that one step announces, then for a departure on a timer. Late orders miss the truck and leave on a time limit.",
+      "teaches": [
+        "wait",
+        "fire",
+        "named events",
+        "timers"
+      ],
+      "order": 100,
+      "section": "learn",
+      "group": "actions",
+      "url": "learn/actions/wait-fire/model.drawio"
+    },
+    {
       "id": "urgent-care",
       "title": "Example: Urgent Care System",
       "summary": "Patients arrive, get registered, visit Triage for vitals, go to an exam room for a Provider exam, and potentially get labs or imaging, before checking out.",
@@ -200,7 +215,7 @@
         "probabilistic routing",
         "resource requirements"
       ],
-      "order": 100,
+      "order": 110,
       "section": "industries",
       "group": "healthcare",
       "url": "industries/healthcare/urgent-care/model.drawio"
@@ -215,7 +230,7 @@
         "model states",
         "expressions"
       ],
-      "order": 110,
+      "order": 120,
       "section": "methods",
       "group": "lean-six-sigma",
       "url": "methods/lean-six-sigma/supermarket-reorder-point/model.drawio"
@@ -230,7 +245,7 @@
         "create",
         "model states"
       ],
-      "order": 120,
+      "order": 130,
       "section": "methods",
       "group": "lean-six-sigma",
       "url": "methods/lean-six-sigma/supermarket-kanban/model.drawio"
