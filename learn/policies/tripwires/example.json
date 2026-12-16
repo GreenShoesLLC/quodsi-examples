@@ -1,0 +1,6 @@
+{
+  "title": "Tripwires: open a lane when the line gets long",
+  "summary": "A supermarket opens a checkout lane when the line passes three per lane and closes one when it clears, through a lunch rush. Compare the policy with fixed staffing.",
+  "teaches": ["tripwires", "capacity from a State", "State limits"],
+  "order": 10
+}

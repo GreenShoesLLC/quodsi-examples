@@ -40,6 +40,7 @@ by hand.
 | Actions | [Assign: price each order, then route the big ones for approval](learn/actions/assign/) | assign, entity states, model states, expressions | yes |
 | Actions | [Action tour: one station per action](learn/actions/action-tour/) | actions, split, join, branch, loop, script | no — model.json |
 | Actions | [Wait and Fire: orders wait for the truck](learn/actions/wait-fire/) | wait, fire, named events, timers | yes |
+| Policies | [Tripwires: open a lane when the line gets long](learn/policies/tripwires/) | tripwires, capacity from a State, State limits | yes |
 
 ### Industries
 
