@@ -1,0 +1,75 @@
+<mxfile host="quodsi">
+  <diagram name="Page-1" id="quodsi-rendered">
+    <mxGraphModel dx="1313" dy="777" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <object quodsiVersion="2027.10.01" quodsiModel="{&quot;schemaVersion&quot;:&quot;2027.10.01&quot;,&quot;name&quot;:&quot;Drive-Through Lunch Rush&quot;,&quot;replications&quot;:10,&quot;seed&quot;:2026,&quot;timeUnit&quot;:&quot;minutes&quot;,&quot;runTime&quot;:{&quot;unit&quot;:&quot;minutes&quot;,&quot;value&quot;:120},&quot;entities&quot;:[{&quot;id&quot;:&quot;car&quot;,&quot;name&quot;:&quot;Car&quot;}],&quot;resources&quot;:[],&quot;resourceRequirements&quot;:[],&quot;states&quot;:[],&quot;arrivalPatterns&quot;:[],&quot;arrivalSchedules&quot;:[],&quot;workSchedules&quot;:[]}" id="0">
+          <mxCell />
+        </object>
+        <mxCell id="1" parent="0" />
+        <object label="Drive-through lunch rush: cars that drive past the line" id="example-title">
+          <mxCell parent="1" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;" vertex="1">
+            <mxGeometry x="0" y="12" width="900" height="30" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="The notes for this example are on the &lt;b&gt;Notes&lt;/b&gt; page (the page tabs at the bottom)." id="example-notes-pointer">
+          <mxCell parent="1" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#57606A;" vertex="1">
+            <mxGeometry x="0" y="292" width="600" height="24" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" quodsiType="Connector" quodsiTracked="true" quodsiData="{&quot;id&quot;:&quot;c-in&quot;,&quot;name&quot;:&quot;Pull into the lane&quot;,&quot;sourceId&quot;:&quot;cars&quot;,&quot;targetId&quot;:&quot;order&quot;,&quot;weight&quot;:1}" id="c-in">
+          <mxCell edge="1" parent="1" source="cars" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="order">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" quodsiType="Connector" quodsiTracked="true" quodsiData="{&quot;id&quot;:&quot;c-pickup&quot;,&quot;name&quot;:&quot;To the window&quot;,&quot;sourceId&quot;:&quot;order&quot;,&quot;targetId&quot;:&quot;pickup&quot;,&quot;weight&quot;:1}" id="c-pickup">
+          <mxCell edge="1" parent="1" source="order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.3375;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="pickup">
+            <mxGeometry relative="1" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="" quodsiType="Connector" quodsiTracked="true" quodsiData="{&quot;id&quot;:&quot;c-walk-in&quot;,&quot;name&quot;:&quot;Lane too long&quot;,&quot;sourceId&quot;:&quot;order&quot;,&quot;targetId&quot;:&quot;walk-in&quot;,&quot;outletId&quot;:&quot;park-and-walk-in&quot;,&quot;weight&quot;:1}" id="c-walk-in">
+          <mxCell edge="1" parent="1" source="order" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.675;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=1 3;" target="walk-in">
+            <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="242" y="129" /><mxPoint x="242" y="222" /></Array></mxGeometry>
+          </mxCell>
+        </object>
+        <object label="Cars" quodsiType="Generator" quodsiTracked="true" quodsiData="{&quot;id&quot;:&quot;cars&quot;,&quot;name&quot;:&quot;Cars&quot;,&quot;entityId&quot;:&quot;car&quot;,&quot;interarrivalTime&quot;:{&quot;unit&quot;:&quot;minutes&quot;,&quot;distribution&quot;:&quot;exponential&quot;,&quot;scale&quot;:0.8},&quot;x&quot;:12,&quot;y&quot;:25}" id="cars">
+          <mxCell parent="1" style="ellipse;whiteSpace=wrap;html=1;aspect=fixed;" vertex="1">
+            <mxGeometry height="80" width="80" x="12" y="75" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Order and Pay" quodsiType="Activity" quodsiTracked="true" quodsiData="{&quot;id&quot;:&quot;order&quot;,&quot;name&quot;:&quot;Order and Pay&quot;,&quot;capacity&quot;:1,&quot;inboundCapacity&quot;:12,&quot;actions&quot;:[{&quot;id&quot;:&quot;take-order&quot;,&quot;name&quot;:&quot;Take order&quot;,&quot;type&quot;:&quot;delay&quot;,&quot;duration&quot;:{&quot;unit&quot;:&quot;minutes&quot;,&quot;distribution&quot;:&quot;triangular&quot;,&quot;min&quot;:0.5,&quot;mode&quot;:0.8,&quot;max&quot;:1.5}}],&quot;outlets&quot;:[{&quot;id&quot;:&quot;park-and-walk-in&quot;,&quot;name&quot;:&quot;Park and walk in&quot;,&quot;kind&quot;:&quot;balk&quot;}],&quot;balking&quot;:{&quot;whenLineAtLeast&quot;:6,&quot;probability&quot;:0.8,&quot;outletId&quot;:&quot;park-and-walk-in&quot;},&quot;x&quot;:152,&quot;y&quot;:25}" id="order">
+          <mxCell parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" vertex="1">
+            <mxGeometry height="80" width="80" x="152" y="75" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Pickup Window" quodsiType="Activity" quodsiTracked="true" quodsiData="{&quot;id&quot;:&quot;pickup&quot;,&quot;name&quot;:&quot;Pickup Window&quot;,&quot;capacity&quot;:1,&quot;inboundCapacity&quot;:3,&quot;actions&quot;:[{&quot;id&quot;:&quot;hand-out&quot;,&quot;name&quot;:&quot;Hand out food&quot;,&quot;type&quot;:&quot;delay&quot;,&quot;duration&quot;:{&quot;unit&quot;:&quot;minutes&quot;,&quot;distribution&quot;:&quot;triangular&quot;,&quot;min&quot;:0.5,&quot;mode&quot;:0.9,&quot;max&quot;:1.8}}],&quot;x&quot;:292,&quot;y&quot;:12}" id="pickup">
+          <mxCell parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" vertex="1">
+            <mxGeometry height="80" width="80" x="292" y="62" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="Walk-in Counter" quodsiType="Activity" quodsiTracked="true" quodsiData="{&quot;id&quot;:&quot;walk-in&quot;,&quot;name&quot;:&quot;Walk-in Counter&quot;,&quot;capacity&quot;:2,&quot;actions&quot;:[{&quot;id&quot;:&quot;serve-walk-in&quot;,&quot;name&quot;:&quot;Order and pick up inside&quot;,&quot;type&quot;:&quot;delay&quot;,&quot;duration&quot;:{&quot;unit&quot;:&quot;minutes&quot;,&quot;distribution&quot;:&quot;triangular&quot;,&quot;min&quot;:1.5,&quot;mode&quot;:2.5,&quot;max&quot;:4.5}}],&quot;x&quot;:292,&quot;y&quot;:132}" id="walk-in">
+          <mxCell parent="1" style="whiteSpace=wrap;html=1;aspect=fixed;" vertex="1">
+            <mxGeometry height="80" width="80" x="292" y="182" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="Notes" id="notes">
+    <mxGraphModel dx="1313" dy="777" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="n0" />
+        <mxCell id="n1" parent="n0" />
+        <object label="Drive-through lunch rush: cars that drive past the line" id="notes-title">
+          <mxCell parent="n1" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;" vertex="1">
+            <mxGeometry x="0" y="12" width="900" height="30" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div style=&quot;font-size:13px;font-weight:bold;margin:6px 0 6px 0&quot;&gt;What this model shows&lt;/div&gt;&lt;p style=&quot;margin:0 0 8px 0&quot;&gt;A fast-food drive-through at lunch. Cars pull in, order and pay at the order point, then collect their food at the pickup window. Cars arrive faster than the drive-through can serve them, so the lane fills up. When a driver sees the lane is long, they often don&#x27;t join it: most &lt;b&gt;park and walk in&lt;/b&gt; instead.&lt;/p&gt;&lt;p style=&quot;margin:0 0 8px 0&quot;&gt;The point of this model is &lt;b&gt;balking&lt;/b&gt;, Quodsi&#x27;s name for an arrival that looks at the line and decides not to join it, and the &lt;b&gt;balk outlet&lt;/b&gt;, a separate way to go for the ones who turned away.&lt;/p&gt;&lt;p style=&quot;margin:0 0 8px 0&quot;&gt;Balking is a preview feature. To see and edit it, turn on &lt;b&gt;Preview features → Balking&lt;/b&gt; in Settings and use the Intermediate view or above.&lt;/p&gt;&lt;div style=&quot;font-size:13px;font-weight:bold;margin:6px 0 6px 0&quot;&gt;How the model works&lt;/div&gt;&lt;ol style=&quot;margin:0 0 8px 0;padding-left:20px&quot;&gt;&lt;li&gt;&lt;i&gt;Cars&lt;/i&gt; arrive about every 0.8 minutes, at random (exponential), about 75 an hour.&lt;/li&gt;&lt;li&gt;At &lt;i&gt;Order and Pay&lt;/i&gt;, cars wait in a lane with room for 12. Taking an order takes 0.5 to 1.5 minutes, most often 0.8.&lt;/li&gt;&lt;li&gt;At the &lt;i&gt;Pickup Window&lt;/i&gt;, handing out the food takes 0.5 to 1.8 minutes, most often 0.9. Only 3 cars fit between the order point and the window. When that stretch is full, a car that has ordered waits at the order point, and the cars behind it wait too.&lt;/li&gt;&lt;li&gt;Cars that turn away go to the &lt;i&gt;Walk-in Counter&lt;/i&gt;. Two staff members serve them there, in 1.5 to 4.5 minutes, most often 2.5.&lt;/li&gt;&lt;li&gt;The run is 2 hours, the lunch rush, repeated 10 times.&lt;/li&gt;&lt;/ol&gt;&lt;div style=&quot;font-size:13px;font-weight:bold;margin:6px 0 6px 0&quot;&gt;The balking rule&lt;/div&gt;&lt;p style=&quot;margin:0 0 8px 0&quot;&gt;Open &lt;i&gt;Order and Pay&lt;/i&gt;. On its &lt;b&gt;Basic&lt;/b&gt; tab, open &lt;b&gt;Advanced&lt;/b&gt;. The rule sits right under &lt;b&gt;Inbound Queue Capacity&lt;/b&gt;:&lt;/p&gt;&lt;ul style=&quot;margin:0 0 8px 0;padding-left:20px&quot;&gt;&lt;li&gt;&lt;b&gt;Turn away arrivals: When the line is at least 6.&lt;/b&gt; A driver who finds 6 or more cars already waiting to order thinks about turning away. The car being served at the order point doesn&#x27;t count.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Chance: 80%.&lt;/b&gt; Of those drivers, 8 in 10 turn away. The other 2 are hungry enough to join the lane anyway.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Then goes to: Park and walk in.&lt;/b&gt; The ones who turn away go to the &lt;i&gt;Walk-in Counter&lt;/i&gt;.&lt;/li&gt;&lt;/ul&gt;&lt;p style=&quot;margin:0 0 8px 0&quot;&gt;The rule is checked once, when the car reaches the lane. A driver who joins stays in line, however slowly it moves. To have waiting drivers give up as well, add reneging.&lt;/p&gt;&lt;div style=&quot;font-size:13px;font-weight:bold;margin:6px 0 6px 0&quot;&gt;The balk outlet&lt;/div&gt;&lt;p style=&quot;margin:0 0 8px 0&quot;&gt;&lt;i&gt;Park and walk in&lt;/i&gt; is a &lt;b&gt;balk outlet&lt;/b&gt; of &lt;i&gt;Order and Pay&lt;/i&gt;: a named way to go used only by cars that turned away. On the activity&#x27;s &lt;b&gt;Routing&lt;/b&gt; tab, the connector to the walk-in counter sits under &lt;i&gt;Park and walk in&lt;/i&gt;, not under &lt;b&gt;When finished&lt;/b&gt;, so cars that ordered never go there. In draw.io the connector is drawn dotted.&lt;/p&gt;&lt;p style=&quot;margin:0 0 8px 0&quot;&gt;A car that turns away never enters &lt;i&gt;Order and Pay&lt;/i&gt;, so it never counts in that activity&#x27;s throughput or waiting time.&lt;/p&gt;&lt;div style=&quot;font-size:13px;font-weight:bold;margin:6px 0 6px 0&quot;&gt;What to expect when you run it&lt;/div&gt;&lt;p style=&quot;margin:0 0 8px 0&quot;&gt;Averages over the 10 replications:&lt;/p&gt;&lt;ul style=&quot;margin:0 0 8px 0;padding-left:20px&quot;&gt;&lt;li&gt;The order point is busy about 97% of the time and the pickup window about 98%. The drive-through is at its limit.&lt;/li&gt;&lt;li&gt;About &lt;b&gt;22 cars a lunch rush turn away&lt;/b&gt; at &lt;i&gt;Order and Pay&lt;/i&gt;, about 14% of the cars that reached it. These are the activity results&#x27; &lt;b&gt;Turned away&lt;/b&gt; and &lt;b&gt;Share turned away&lt;/b&gt; columns.&lt;/li&gt;&lt;li&gt;The &lt;i&gt;Walk-in Counter&lt;/i&gt; serves almost all of them, so the shop keeps those customers. The entity results&#x27; &lt;b&gt;Turned away&lt;/b&gt; count is 0: it counts only arrivals that turned away and left the model, and none did here.&lt;/li&gt;&lt;li&gt;A car that uses the drive-through spends about 11 minutes in it.&lt;/li&gt;&lt;/ul&gt;&lt;div style=&quot;font-size:13px;font-weight:bold;margin:6px 0 6px 0&quot;&gt;Things to try&lt;/div&gt;&lt;ol style=&quot;margin:0 0 8px 0;padding-left:20px&quot;&gt;&lt;li&gt;&lt;b&gt;Lose the customers instead.&lt;/b&gt; Delete the connector to the &lt;i&gt;Walk-in Counter&lt;/i&gt;, or set &lt;b&gt;Then goes to&lt;/b&gt; to &quot;Leaves the model&quot;. About the same 20 or so cars turn away, but now they drive off. The entity results&#x27; &lt;b&gt;Turned away&lt;/b&gt; count and the scenario&#x27;s &lt;b&gt;Total turned away&lt;/b&gt; show the lost customers.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Make drivers pickier.&lt;/b&gt; Change &quot;When the line is at least&quot; from 6 to 4. About 30 cars turn away, and the cars that join wait less: about 8 minutes in the drive-through instead of 11.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Turn away only when it&#x27;s full.&lt;/b&gt; Choose &lt;b&gt;When the line is full&lt;/b&gt;. Now a driver turns away only when all 12 places in the lane are taken. About 18 turn away, but the cars that join spend about 14 minutes in the lane.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Add a second pickup window.&lt;/b&gt; Set the &lt;i&gt;Pickup Window&lt;/i&gt;&#x27;s capacity to 2. The time in the drive-through drops from about 11 minutes to about 5, but about 21 cars still turn away. The order point is still the limit.&lt;/li&gt;&lt;li&gt;&lt;b&gt;Add a second order point too.&lt;/b&gt; Set &lt;i&gt;Order and Pay&lt;/i&gt;&#x27;s capacity to 2. With only the order point doubled, almost no one turns away, but the line moves to the single pickup window: about 16 minutes in the drive-through. With both doubled, no one turns away and a visit takes about 2.5 minutes.&lt;/li&gt;&lt;/ol&gt;" id="example-notes">
+          <mxCell parent="n1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;spacing=12;fontSize=12;fillColor=#F8F9FA;strokeColor=#D0D7DE;rounded=1;arcSize=2;" vertex="1">
+            <mxGeometry x="0" y="60" width="900" height="1350" as="geometry" />
+          </mxCell>
+        </object>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

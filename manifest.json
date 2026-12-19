@@ -221,6 +221,36 @@
       "url": "industries/healthcare/urgent-care/model.drawio"
     },
     {
+      "id": "coffee-shop-morning-rush",
+      "title": "Coffee shop morning rush: customers who give up",
+      "summary": "Commuters and regulars line up for two baristas. Whoever waits longer than their patience gives up: some grab a bottle from the fridge instead, the rest walk out. Needs the Reneging preview.",
+      "teaches": [
+        "reneging",
+        "renege outlets",
+        "entity states",
+        "generator initial states",
+        "resources"
+      ],
+      "order": 120,
+      "section": "industries",
+      "group": "food-service",
+      "url": "industries/food-service/coffee-shop-morning-rush/model.drawio"
+    },
+    {
+      "id": "drive-through-lunch-rush",
+      "title": "Drive-through lunch rush: cars that drive past the line",
+      "summary": "Cars pull into a drive-through faster than it can serve them. When six are already waiting to order, most drivers don't join: they park and walk in instead. Needs the Balking preview.",
+      "teaches": [
+        "balking",
+        "balk outlets",
+        "bottlenecks"
+      ],
+      "order": 130,
+      "section": "industries",
+      "group": "food-service",
+      "url": "industries/food-service/drive-through-lunch-rush/model.drawio"
+    },
+    {
       "id": "supermarket-reorder-point",
       "title": "Supermarket with a reorder point",
       "summary": "Customers pull items from a small store; when stock runs low, a supplier refills it after a lead time. See how the reorder point trades fill rate against stock.",
@@ -230,7 +260,7 @@
         "model states",
         "expressions"
       ],
-      "order": 120,
+      "order": 140,
       "section": "methods",
       "group": "lean-six-sigma",
       "url": "methods/lean-six-sigma/supermarket-reorder-point/model.drawio"
@@ -245,7 +275,7 @@
         "create",
         "model states"
       ],
-      "order": 130,
+      "order": 150,
       "section": "methods",
       "group": "lean-six-sigma",
       "url": "methods/lean-six-sigma/supermarket-kanban/model.drawio"
