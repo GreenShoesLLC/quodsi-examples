@@ -1,0 +1,187 @@
+{
+  "schemaVersion": "2027.09.01",
+  "name": "Coffee Shop Morning Rush",
+  "replications": 10,
+  "seed": 2026,
+  "timeUnit": "minutes",
+  "runTime": {
+    "unit": "minutes",
+    "value": 180
+  },
+  "entities": [
+    {
+      "id": "commuter",
+      "name": "Commuter"
+    },
+    {
+      "id": "regular",
+      "name": "Regular"
+    }
+  ],
+  "states": [
+    {
+      "id": "patience",
+      "name": "Patience",
+      "componentType": "entity",
+      "dataType": "number",
+      "initialValue": 6
+    }
+  ],
+  "resources": [
+    {
+      "id": "barista",
+      "name": "Barista",
+      "capacity": 2
+    }
+  ],
+  "resourceRequirements": [
+    {
+      "id": "req-barista",
+      "name": "Barista",
+      "rootClause": {
+        "id": "c1",
+        "mode": "require_all",
+        "requests": [
+          {
+            "resourceId": "barista"
+          }
+        ]
+      }
+    }
+  ],
+  "activities": [
+    {
+      "id": "counter",
+      "name": "Order and Wait for Drink",
+      "capacity": 2,
+      "inboundCapacity": 20,
+      "actions": [
+        {
+          "id": "make",
+          "name": "Make drink",
+          "type": "delay_with_resource",
+          "resourceRequirementId": "req-barista",
+          "duration": {
+            "unit": "minutes",
+            "distribution": "triangular",
+            "min": 1.5,
+            "mode": 2.5,
+            "max": 4.5
+          }
+        }
+      ],
+      "outlets": [
+        {
+          "id": "grab-and-go",
+          "name": "Grab and go",
+          "kind": "renege"
+        }
+      ],
+      "reneging": {
+        "triggers": [
+          {
+            "patience": {
+              "stateId": "patience",
+              "unit": "minutes"
+            },
+            "probability": 0.4,
+            "outletId": "grab-and-go"
+          },
+          {
+            "patience": {
+              "stateId": "patience",
+              "unit": "minutes"
+            }
+          }
+        ]
+      },
+      "x": 300,
+      "y": 100
+    },
+    {
+      "id": "fridge",
+      "name": "Grab-and-Go Fridge",
+      "capacity": 1,
+      "actions": [
+        {
+          "id": "grab",
+          "name": "Grab and pay",
+          "type": "delay",
+          "duration": {
+            "unit": "minutes",
+            "distribution": "triangular",
+            "min": 0.3,
+            "mode": 0.5,
+            "max": 1.0
+          }
+        }
+      ],
+      "x": 300,
+      "y": 260
+    }
+  ],
+  "generators": [
+    {
+      "id": "gen-commuter",
+      "name": "Commuters",
+      "entityId": "commuter",
+      "interarrivalTime": {
+        "unit": "minutes",
+        "distribution": "exponential",
+        "scale": 1.4
+      },
+      "initialStates": [
+        {
+          "stateId": "patience",
+          "operation": "assign",
+          "value": 4
+        }
+      ],
+      "x": 60,
+      "y": 60
+    },
+    {
+      "id": "gen-regular",
+      "name": "Regulars",
+      "entityId": "regular",
+      "interarrivalTime": {
+        "unit": "minutes",
+        "distribution": "exponential",
+        "scale": 4.0
+      },
+      "initialStates": [
+        {
+          "stateId": "patience",
+          "operation": "assign",
+          "value": 12
+        }
+      ],
+      "x": 60,
+      "y": 160
+    }
+  ],
+  "connectors": [
+    {
+      "id": "c-comm",
+      "name": "Commuters in",
+      "sourceId": "gen-commuter",
+      "targetId": "counter",
+      "weight": 1
+    },
+    {
+      "id": "c-reg",
+      "name": "Regulars in",
+      "sourceId": "gen-regular",
+      "targetId": "counter",
+      "weight": 1
+    },
+    {
+      "id": "c-fridge",
+      "name": "Gave up on the line",
+      "sourceId": "counter",
+      "targetId": "fridge",
+      "outletId": "grab-and-go",
+      "weight": 1
+    }
+  ]
+}

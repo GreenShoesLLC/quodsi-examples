@@ -1,0 +1,6 @@
+{
+  "title": "Coffee shop morning rush: customers who give up",
+  "summary": "Commuters and regulars line up for two baristas. Whoever waits longer than their patience gives up: some grab a bottle from the fridge instead, the rest walk out. Needs the Reneging preview.",
+  "teaches": ["reneging", "renege outlets", "entity states", "generator initial states", "resources"],
+  "order": 20
+}
