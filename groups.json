@@ -6,7 +6,8 @@
       "groups": [
         { "id": "getting-started", "title": "Getting Started", "summary": "The smallest models that run." },
         { "id": "routing", "title": "Routing", "summary": "How an entity chooses where to go next." },
-        { "id": "actions", "title": "Actions", "summary": "What an activity can do to the entity passing through it." }
+        { "id": "actions", "title": "Actions", "summary": "What an activity can do to the entity passing through it." },
+        { "id": "policies", "title": "Policies", "summary": "Rules that change the model while it runs." }
       ]
     },
     {

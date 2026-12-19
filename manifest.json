@@ -20,6 +20,11 @@
           "id": "actions",
           "title": "Actions",
           "summary": "What an activity can do to the entity passing through it."
+        },
+        {
+          "id": "policies",
+          "title": "Policies",
+          "summary": "Rules that change the model while it runs."
         }
       ]
     },
@@ -208,6 +213,20 @@
       "url": "learn/actions/wait-fire/model.drawio"
     },
     {
+      "id": "tripwires",
+      "title": "Tripwires: open a lane when the line gets long",
+      "summary": "A supermarket opens a checkout lane when the line passes three per lane and closes one when it clears, through a lunch rush. Compare the policy with fixed staffing.",
+      "teaches": [
+        "tripwires",
+        "capacity from a State",
+        "State limits"
+      ],
+      "order": 110,
+      "section": "learn",
+      "group": "policies",
+      "url": "learn/policies/tripwires/model.drawio"
+    },
+    {
       "id": "urgent-care",
       "title": "Example: Urgent Care System",
       "summary": "Patients arrive, get registered, visit Triage for vitals, go to an exam room for a Provider exam, and potentially get labs or imaging, before checking out.",
@@ -215,7 +234,7 @@
         "probabilistic routing",
         "resource requirements"
       ],
-      "order": 110,
+      "order": 120,
       "section": "industries",
       "group": "healthcare",
       "url": "industries/healthcare/urgent-care/model.drawio"
@@ -231,7 +250,7 @@
         "generator initial states",
         "resources"
       ],
-      "order": 120,
+      "order": 130,
       "section": "industries",
       "group": "food-service",
       "url": "industries/food-service/coffee-shop-morning-rush/model.drawio"
@@ -245,7 +264,7 @@
         "balk outlets",
         "bottlenecks"
       ],
-      "order": 130,
+      "order": 140,
       "section": "industries",
       "group": "food-service",
       "url": "industries/food-service/drive-through-lunch-rush/model.drawio"
@@ -260,7 +279,7 @@
         "model states",
         "expressions"
       ],
-      "order": 140,
+      "order": 150,
       "section": "methods",
       "group": "lean-six-sigma",
       "url": "methods/lean-six-sigma/supermarket-reorder-point/model.drawio"
@@ -275,7 +294,7 @@
         "create",
         "model states"
       ],
-      "order": 150,
+      "order": 160,
       "section": "methods",
       "group": "lean-six-sigma",
       "url": "methods/lean-six-sigma/supermarket-kanban/model.drawio"
