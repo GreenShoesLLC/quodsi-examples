@@ -47,6 +47,7 @@ by hand.
 | Healthcare | [Example: Urgent Care System](industries/healthcare/urgent-care/) | probabilistic routing, resource requirements | yes |
 | Food Service | [Coffee shop: shared barista pool](industries/food-service/coffee-shop/) | shared resources, probability routing | no — model.json |
 | Food Service | [Coffee shop morning rush: customers who give up](industries/food-service/coffee-shop-morning-rush/) | reneging, renege outlets, entity states, generator initial states, resources | yes |
+| Food Service | [Drive-through lunch rush: cars that drive past the line](industries/food-service/drive-through-lunch-rush/) | balking, balk outlets, bottlenecks | yes |
 
 ### Methods
 

@@ -1,0 +1,136 @@
+{
+  "schemaVersion": "2027.10.01",
+  "name": "Drive-Through Lunch Rush",
+  "replications": 10,
+  "seed": 2026,
+  "timeUnit": "minutes",
+  "runTime": {
+    "unit": "minutes",
+    "value": 120
+  },
+  "entities": [
+    {
+      "id": "car",
+      "name": "Car"
+    }
+  ],
+  "resources": [],
+  "resourceRequirements": [],
+  "activities": [
+    {
+      "id": "order",
+      "name": "Order and Pay",
+      "capacity": 1,
+      "inboundCapacity": 12,
+      "actions": [
+        {
+          "id": "take-order",
+          "name": "Take order",
+          "type": "delay",
+          "duration": {
+            "unit": "minutes",
+            "distribution": "triangular",
+            "min": 0.5,
+            "mode": 0.8,
+            "max": 1.5
+          }
+        }
+      ],
+      "outlets": [
+        {
+          "id": "park-and-walk-in",
+          "name": "Park and walk in",
+          "kind": "balk"
+        }
+      ],
+      "balking": {
+        "whenLineAtLeast": 6,
+        "probability": 0.8,
+        "outletId": "park-and-walk-in"
+      },
+      "x": 200,
+      "y": 100
+    },
+    {
+      "id": "pickup",
+      "name": "Pickup Window",
+      "capacity": 1,
+      "inboundCapacity": 3,
+      "actions": [
+        {
+          "id": "hand-out",
+          "name": "Hand out food",
+          "type": "delay",
+          "duration": {
+            "unit": "minutes",
+            "distribution": "triangular",
+            "min": 0.5,
+            "mode": 0.9,
+            "max": 1.8
+          }
+        }
+      ],
+      "x": 360,
+      "y": 100
+    },
+    {
+      "id": "walk-in",
+      "name": "Walk-in Counter",
+      "capacity": 2,
+      "actions": [
+        {
+          "id": "serve-walk-in",
+          "name": "Order and pick up inside",
+          "type": "delay",
+          "duration": {
+            "unit": "minutes",
+            "distribution": "triangular",
+            "min": 1.5,
+            "mode": 2.5,
+            "max": 4.5
+          }
+        }
+      ],
+      "x": 200,
+      "y": 260
+    }
+  ],
+  "generators": [
+    {
+      "id": "cars",
+      "name": "Cars",
+      "entityId": "car",
+      "interarrivalTime": {
+        "unit": "minutes",
+        "distribution": "exponential",
+        "scale": 0.8
+      },
+      "x": 40,
+      "y": 100
+    }
+  ],
+  "connectors": [
+    {
+      "id": "c-in",
+      "name": "Pull into the lane",
+      "sourceId": "cars",
+      "targetId": "order",
+      "weight": 1
+    },
+    {
+      "id": "c-pickup",
+      "name": "To the window",
+      "sourceId": "order",
+      "targetId": "pickup",
+      "weight": 1
+    },
+    {
+      "id": "c-walk-in",
+      "name": "Lane too long",
+      "sourceId": "order",
+      "targetId": "walk-in",
+      "outletId": "park-and-walk-in",
+      "weight": 1
+    }
+  ]
+}
