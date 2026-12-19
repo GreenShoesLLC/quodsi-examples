@@ -229,9 +229,9 @@ export function renderExamplesTable(groups, examples) {
     const rows = sorted.filter((e) => e.section === s.id)
     if (rows.length === 0) continue
     const groupTitle = new Map(s.groups.map((g) => [g.id, g.title]))
-    out.push(`### ${s.title}`, '', '| Group | Example | Teaches | Opens in drawio |', '|---|---|---|---|')
+    out.push(`### ${s.title}`, '', '| Group | Example | Teaches | Opens in |', '|---|---|---|---|')
     for (const e of rows) {
-      const opens = e.hasDrawio ? 'yes' : 'no — model.json'
+      const opens = e.hasDrawio ? 'drawio, Visio' : 'model.json only'
       out.push(`| ${cell(groupTitle.get(e.group))} | [${cell(e.meta.title)}](${e.dir}/) | ${cell(e.meta.teaches.join(', '))} | ${opens} |`)
     }
     out.push('')
