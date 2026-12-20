@@ -231,7 +231,7 @@ test('renderExamplesTable lists every example per section, including model.json-
   assert.match(md, /### Learn/)
   assert.doesNotMatch(md, /### Industries/)
   assert.match(md, /### Learn[\s\S]*\| Group \| Example \| Teaches \| Opens in \|/)
-  assert.match(md, /\| Actions \| \[SPLIT\]\(learn\/actions\/split\/\) \| t \| drawio, Visio \|/)
+  assert.match(md, /\| Actions \| \[SPLIT\]\(learn\/actions\/split\/\) \| t \| drawio, Lucidchart, Visio \|/)
   assert.match(md, /\| Actions \| \[TOUR\]\(learn\/actions\/tour\/\) \| t \| model\.json only \|/)
   assert.ok(md.endsWith('\n'))
 })
