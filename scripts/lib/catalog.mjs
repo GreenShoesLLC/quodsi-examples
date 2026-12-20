@@ -231,7 +231,7 @@ export function renderExamplesTable(groups, examples) {
     const groupTitle = new Map(s.groups.map((g) => [g.id, g.title]))
     out.push(`### ${s.title}`, '', '| Group | Example | Teaches | Opens in |', '|---|---|---|---|')
     for (const e of rows) {
-      const opens = e.hasDrawio ? 'drawio, Visio' : 'model.json only'
+      const opens = e.hasDrawio ? 'drawio, Lucidchart, Visio' : 'model.json only'
       out.push(`| ${cell(groupTitle.get(e.group))} | [${cell(e.meta.title)}](${e.dir}/) | ${cell(e.meta.teaches.join(', '))} | ${opens} |`)
     }
     out.push('')
