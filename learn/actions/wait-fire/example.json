@@ -1,0 +1,6 @@
+{
+  "title": "Wait and Fire: orders wait for the truck",
+  "summary": "Orders wait for a truck that one step announces, then for a departure on a timer. Late orders miss the truck and leave on a time limit.",
+  "teaches": ["wait", "fire", "named events", "timers"],
+  "order": 90
+}

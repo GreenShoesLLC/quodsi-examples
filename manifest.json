@@ -20,6 +20,11 @@
           "id": "actions",
           "title": "Actions",
           "summary": "What an activity can do to the entity passing through it."
+        },
+        {
+          "id": "policies",
+          "title": "Policies",
+          "summary": "Rules that change the model while it runs."
         }
       ]
     },
@@ -193,6 +198,35 @@
       "url": "learn/actions/assign/model.drawio"
     },
     {
+      "id": "wait-fire",
+      "title": "Wait and Fire: orders wait for the truck",
+      "summary": "Orders wait for a truck that one step announces, then for a departure on a timer. Late orders miss the truck and leave on a time limit.",
+      "teaches": [
+        "wait",
+        "fire",
+        "named events",
+        "timers"
+      ],
+      "order": 100,
+      "section": "learn",
+      "group": "actions",
+      "url": "learn/actions/wait-fire/model.drawio"
+    },
+    {
+      "id": "tripwires",
+      "title": "Tripwires: open a lane when the line gets long",
+      "summary": "A supermarket opens a checkout lane when the line passes three per lane and closes one when it clears, through a lunch rush. Compare the policy with fixed staffing.",
+      "teaches": [
+        "tripwires",
+        "capacity from a State",
+        "State limits"
+      ],
+      "order": 110,
+      "section": "learn",
+      "group": "policies",
+      "url": "learn/policies/tripwires/model.drawio"
+    },
+    {
       "id": "urgent-care",
       "title": "Example: Urgent Care System",
       "summary": "Patients arrive, get registered, visit Triage for vitals, go to an exam room for a Provider exam, and potentially get labs or imaging, before checking out.",
@@ -200,10 +234,40 @@
         "probabilistic routing",
         "resource requirements"
       ],
-      "order": 100,
+      "order": 120,
       "section": "industries",
       "group": "healthcare",
       "url": "industries/healthcare/urgent-care/model.drawio"
+    },
+    {
+      "id": "coffee-shop-morning-rush",
+      "title": "Coffee shop morning rush: customers who give up",
+      "summary": "Commuters and regulars line up for two baristas. Whoever waits longer than their patience gives up: some grab a bottle from the fridge instead, the rest walk out. Needs the Reneging preview.",
+      "teaches": [
+        "reneging",
+        "renege outlets",
+        "entity states",
+        "generator initial states",
+        "resources"
+      ],
+      "order": 130,
+      "section": "industries",
+      "group": "food-service",
+      "url": "industries/food-service/coffee-shop-morning-rush/model.drawio"
+    },
+    {
+      "id": "drive-through-lunch-rush",
+      "title": "Drive-through lunch rush: cars that drive past the line",
+      "summary": "Cars pull into a drive-through faster than it can serve them. When six are already waiting to order, most drivers don't join: they park and walk in instead. Needs the Balking preview.",
+      "teaches": [
+        "balking",
+        "balk outlets",
+        "bottlenecks"
+      ],
+      "order": 140,
+      "section": "industries",
+      "group": "food-service",
+      "url": "industries/food-service/drive-through-lunch-rush/model.drawio"
     },
     {
       "id": "supermarket-reorder-point",
@@ -215,7 +279,7 @@
         "model states",
         "expressions"
       ],
-      "order": 110,
+      "order": 150,
       "section": "methods",
       "group": "lean-six-sigma",
       "url": "methods/lean-six-sigma/supermarket-reorder-point/model.drawio"
@@ -230,7 +294,7 @@
         "create",
         "model states"
       ],
-      "order": 120,
+      "order": 160,
       "section": "methods",
       "group": "lean-six-sigma",
       "url": "methods/lean-six-sigma/supermarket-kanban/model.drawio"

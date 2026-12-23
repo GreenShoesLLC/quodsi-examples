@@ -1,0 +1,145 @@
+{
+  "schemaVersion": "2027.08.01",
+  "name": "Tripwires: open a lane when the line gets long",
+  "replications": 10,
+  "seed": 1,
+  "timeUnit": "minutes",
+  "runTime": {
+    "unit": "hours",
+    "value": 8
+  },
+  "entities": [
+    {
+      "id": "customer",
+      "name": "Customer"
+    }
+  ],
+  "resources": [],
+  "resourceRequirements": [],
+  "states": [
+    {
+      "id": "open-lanes",
+      "name": "open_lanes",
+      "componentType": "model",
+      "dataType": "number",
+      "initialValue": 2,
+      "minValue": 1,
+      "maxValue": 6
+    }
+  ],
+  "activities": [
+    {
+      "id": "checkout",
+      "name": "Checkout",
+      "capacityStateId": "open-lanes",
+      "actions": [
+        {
+          "id": "scan",
+          "type": "delay",
+          "duration": {
+            "distribution": "triangular",
+            "min": 2,
+            "mode": 3,
+            "max": 6,
+            "unit": "minutes"
+          }
+        }
+      ]
+    }
+  ],
+  "generators": [
+    {
+      "id": "door",
+      "name": "Customers Arrive",
+      "entityId": "customer",
+      "interarrivalTime": {
+        "distribution": "exponential",
+        "scale": 1.5,
+        "unit": "minutes"
+      }
+    },
+    {
+      "id": "rush",
+      "name": "Lunch Rush",
+      "entityId": "customer",
+      "interarrivalTime": {
+        "distribution": "exponential",
+        "scale": 1.25,
+        "unit": "minutes"
+      },
+      "startDelay": {
+        "unit": "hours",
+        "value": 3
+      },
+      "maxEntities": 96
+    }
+  ],
+  "connectors": [
+    {
+      "id": "to-checkout",
+      "name": "To Checkout",
+      "sourceId": "door",
+      "targetId": "checkout",
+      "weight": 1
+    },
+    {
+      "id": "rush-to-checkout",
+      "name": "Rush To Checkout",
+      "sourceId": "rush",
+      "targetId": "checkout",
+      "weight": 1
+    }
+  ],
+  "tripwires": [
+    {
+      "id": "open-lane",
+      "name": "Open a lane",
+      "watch": {
+        "kind": "line",
+        "activityId": "checkout"
+      },
+      "per": {
+        "kind": "state",
+        "stateId": "open-lanes"
+      },
+      "when": {
+        "comparison": "above",
+        "threshold": 3
+      },
+      "actions": [
+        {
+          "type": "change_state",
+          "id": "add-lane",
+          "stateId": "open-lanes",
+          "operation": "add",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "close-lane",
+      "name": "Close a lane",
+      "watch": {
+        "kind": "line",
+        "activityId": "checkout"
+      },
+      "per": {
+        "kind": "state",
+        "stateId": "open-lanes"
+      },
+      "when": {
+        "comparison": "below",
+        "threshold": 1
+      },
+      "actions": [
+        {
+          "type": "change_state",
+          "id": "remove-lane",
+          "stateId": "open-lanes",
+          "operation": "subtract",
+          "value": 1
+        }
+      ]
+    }
+  ]
+}

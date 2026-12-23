@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "2027.05.01",
+  "name": "Wait and Fire: orders wait for the truck",
+  "replications": 1,
+  "seed": 1,
+  "timeUnit": "minutes",
+  "runTime": { "unit": "minutes", "value": 60 },
+  "entities": [
+    { "id": "order", "name": "Order" },
+    { "id": "truck", "name": "Truck" }
+  ],
+  "resources": [],
+  "resourceRequirements": [],
+  "events": [
+    { "id": "truck-arrived", "name": "Truck arrived" },
+    { "id": "departure", "name": "Departure",
+      "timer": { "every": { "unit": "minutes", "value": 20 }, "firstAt": { "unit": "minutes", "value": 18 } } }
+  ],
+  "activities": [
+    { "id": "staging", "name": "Staging", "capacity": 10,
+      "actions": [
+        { "id": "wait-for-truck", "type": "wait", "eventId": "truck-arrived",
+          "timeLimit": { "unit": "minutes", "value": 25.0 } }
+      ] },
+    { "id": "dispatch", "name": "Dispatch", "capacity": 10,
+      "actions": [
+        { "id": "pack", "type": "delay", "duration": { "unit": "minutes", "value": 2.0 } },
+        { "id": "wait-for-departure", "type": "wait", "eventId": "departure" }
+      ] },
+    { "id": "gate", "name": "Gate", "capacity": 1,
+      "actions": [
+        { "id": "check-in", "type": "delay", "duration": { "unit": "minutes", "value": 3.0 } },
+        { "id": "announce-truck", "type": "fire", "eventId": "truck-arrived" }
+      ] }
+  ],
+  "generators": [
+    { "id": "orders", "name": "Orders Arrive", "entityId": "order",
+      "interarrivalTime": { "unit": "minutes", "value": 10.0 }, "maxEntities": 4 },
+    { "id": "trucks", "name": "Truck Arrives", "entityId": "truck",
+      "interarrivalTime": { "unit": "minutes", "value": 20.0 },
+      "startDelay": { "unit": "minutes", "value": 12.0 }, "maxEntities": 1 }
+  ],
+  "connectors": [
+    { "id": "edge-orders-staging", "name": "To Staging", "sourceId": "orders", "targetId": "staging", "weight": 1 },
+    { "id": "edge-staging-dispatch", "name": "To Dispatch", "sourceId": "staging", "targetId": "dispatch", "weight": 1 },
+    { "id": "edge-trucks-gate", "name": "To Gate", "sourceId": "trucks", "targetId": "gate", "weight": 1 }
+  ]
+}
