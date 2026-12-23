@@ -26,33 +26,37 @@ by hand.
 <!-- examples:start -->
 ### Learn
 
-| Group | Example | Teaches | Opens in drawio |
+| Group | Example | Teaches | Opens in |
 |---|---|---|---|
-| Getting Started | [Generator and activity](learn/getting-started/generator-activity/) | generators, activities, connectors | yes |
-| Routing | [Connector routing: probability, entity type, state condition](learn/routing/connector-routing/) | routing, entity types, states, assign actions | yes |
-| Actions | [Split: one entity becomes three](learn/actions/split/) | split, state-condition routing | yes |
-| Actions | [Create: one order spawns three documents](learn/actions/create/) | create, entity types | yes |
-| Actions | [Join: three pieces become one order again](learn/actions/join/) | join, split, model states, expressions | yes |
-| Actions | [Loop: three coats of paint](learn/actions/loop/) | loop, entity states, model states | yes |
-| Actions | [Dispose: scrap a bad part at inspection](learn/actions/dispose/) | dispose, action conditions, model states, generator initial states | yes |
-| Actions | [Branch: urgent patients get a quick check-in](learn/actions/branch/) | branch, action conditions, generator initial states | no — model.json |
-| Actions | [Seize and release: one nurse stays with each patient](learn/actions/seize-release/) | seize, release, delay with resource, resources, move time | yes |
-| Actions | [Assign: price each order, then route the big ones for approval](learn/actions/assign/) | assign, entity states, model states, expressions | yes |
-| Actions | [Action tour: one station per action](learn/actions/action-tour/) | actions, split, join, branch, loop, script | no — model.json |
+| Getting Started | [Generator and activity](learn/getting-started/generator-activity/) | generators, activities, connectors | drawio, Lucidchart, Visio |
+| Routing | [Connector routing: probability, entity type, state condition](learn/routing/connector-routing/) | routing, entity types, states, assign actions | drawio, Lucidchart, Visio |
+| Actions | [Split: one entity becomes three](learn/actions/split/) | split, state-condition routing | drawio, Lucidchart, Visio |
+| Actions | [Create: one order spawns three documents](learn/actions/create/) | create, entity types | drawio, Lucidchart, Visio |
+| Actions | [Join: three pieces become one order again](learn/actions/join/) | join, split, model states, expressions | drawio, Lucidchart, Visio |
+| Actions | [Loop: three coats of paint](learn/actions/loop/) | loop, entity states, model states | drawio, Lucidchart, Visio |
+| Actions | [Dispose: scrap a bad part at inspection](learn/actions/dispose/) | dispose, action conditions, model states, generator initial states | drawio, Lucidchart, Visio |
+| Actions | [Branch: urgent patients get a quick check-in](learn/actions/branch/) | branch, action conditions, generator initial states | model.json only |
+| Actions | [Seize and release: one nurse stays with each patient](learn/actions/seize-release/) | seize, release, delay with resource, resources, move time | drawio, Lucidchart, Visio |
+| Actions | [Assign: price each order, then route the big ones for approval](learn/actions/assign/) | assign, entity states, model states, expressions | drawio, Lucidchart, Visio |
+| Actions | [Action tour: one station per action](learn/actions/action-tour/) | actions, split, join, branch, loop, script | model.json only |
+| Actions | [Wait and Fire: orders wait for the truck](learn/actions/wait-fire/) | wait, fire, named events, timers | drawio, Lucidchart, Visio |
+| Policies | [Tripwires: open a lane when the line gets long](learn/policies/tripwires/) | tripwires, capacity from a State, State limits | drawio, Lucidchart, Visio |
 
 ### Industries
 
-| Group | Example | Teaches | Opens in drawio |
+| Group | Example | Teaches | Opens in |
 |---|---|---|---|
-| Healthcare | [Example: Urgent Care System](industries/healthcare/urgent-care/) | probabilistic routing, resource requirements | yes |
-| Food Service | [Coffee shop: shared barista pool](industries/food-service/coffee-shop/) | shared resources, probability routing | no — model.json |
+| Healthcare | [Example: Urgent Care System](industries/healthcare/urgent-care/) | probabilistic routing, resource requirements | drawio, Lucidchart, Visio |
+| Food Service | [Coffee shop: shared barista pool](industries/food-service/coffee-shop/) | shared resources, probability routing | model.json only |
+| Food Service | [Coffee shop morning rush: customers who give up](industries/food-service/coffee-shop-morning-rush/) | reneging, renege outlets, entity states, generator initial states, resources | drawio, Lucidchart, Visio |
+| Food Service | [Drive-through lunch rush: cars that drive past the line](industries/food-service/drive-through-lunch-rush/) | balking, balk outlets, bottlenecks | drawio, Lucidchart, Visio |
 
 ### Methods
 
-| Group | Example | Teaches | Opens in drawio |
+| Group | Example | Teaches | Opens in |
 |---|---|---|---|
-| Lean Six Sigma | [Supermarket with a reorder point](methods/lean-six-sigma/supermarket-reorder-point/) | pull systems, join, model states, expressions | yes |
-| Lean Six Sigma | [Kanban supermarket](methods/lean-six-sigma/supermarket-kanban/) | kanban, join, create, model states | yes |
+| Lean Six Sigma | [Supermarket with a reorder point](methods/lean-six-sigma/supermarket-reorder-point/) | pull systems, join, model states, expressions | drawio, Lucidchart, Visio |
+| Lean Six Sigma | [Kanban supermarket](methods/lean-six-sigma/supermarket-kanban/) | kanban, join, create, model states | drawio, Lucidchart, Visio |
 <!-- examples:end -->
 
 ## Repository layout
